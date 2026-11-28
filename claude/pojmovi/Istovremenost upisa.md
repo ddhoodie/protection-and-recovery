@@ -21,4 +21,4 @@ Istovremeni upisi nisu sami po sebi sukob. Ako menjaju različite podatke, ništ
 
 Isti odnos postoji u primarnom kontekstu, u primeru iz beleške [[Split-brain]]: servis A upisuje na čvor P, a servis B na čvor R1, i nijedan ne zna za upis drugog. Dok postoji samo jedan [[Primarni čvor|primarni čvor]], upisi istog podatka prolaze kroz njega i njihov redosled je poznat.
 
-Brojevi verzija koje se pridružuju podatku omogućavaju da se bez satova utvrdi da li jedan upis prethodi drugom. Knjiga ih opisuje kao verzione vektore. Baza ih zasad ne definiše kao poseban pojam.
+Brojevi verzija koje se pridružuju podatku omogućavaju da se bez satova utvrdi da li jedan upis prethodi drugom. Knjiga ih opisuje kao [[Verzioni vektor|verzione vektore]]. Baza ih zasad ne definiše kao poseban pojam.
