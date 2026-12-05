@@ -56,6 +56,7 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 
 ## Terminološke odluke
 
+- 2026-12-05: „Zona dostupnosti“ vodi se kao pretpostavljen pojam, u značenju fizički odvojenog dela jedne cloud regije sa sopstvenim napajanjem, hlađenjem i mrežnom opremom, tako da otkaz jedne zone ne zahvata ostale. U beleškama celine 8 pri prvom pominjanju piše se pun naziv („zona dostupnosti 1“), a zatim skraćeno „zona 1“, kao u primarnom kontekstu.
 - 2026-11-23: „Delimična mrežna particija“ nije podvrsta pojma „Mrežna particija“ u smislu ove baze, jer komponente nisu podeljene u međusobno potpuno odsečene grupe. Naziv se zadržava jer je ustaljen u literaturi (partial network partition), a razgraničenje je u napomenama obe beleške.
 - 2026-11-23: Za `leader lease` koristi se naziv „Zakup uloge primarnog čvora“, jer je glavni termin u bazi srpski. Izraz „lease“ ostaje alias.
 - 2026-11-23: „Režim rada tokom particije“ je uži pojam od degradiranog rada sistema. Degradirani rad (pominje se u beleški „Širenje otkaza kroz graf zavisnosti“) i dalje nema belešku.
