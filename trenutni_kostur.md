@@ -90,31 +90,8 @@ Celina 9 — Šardovanje - Aleksa Vukomanović
 9. Otkaz šarda
 10. Oporavak šarda
 Celina pokazuje kako se podaci dele i usmeravaju, a zatim kako podela utiče na otkaz i oporavak baze.
-V deo — Konzistentnost poslovnih tokova
-Celina 10 — Saga i kompenzacione transakcije
-1. Poslovni tok posle delimičnog otkaza
-2. Distribuirana transakcija
-3. Razlaganje distribuirane transakcije na lokalne korake
-4. Saga
-5. Kompenzaciona transakcija
-6. Vraćanje toka u konzistentno stanje
-7. Slučajevi u kojima kompenzacija nije moguća
-8. Orkestracija Saga toka
-9. Koreografija Saga toka
-Celina uvodi oporavak poslovne operacije koja je delimično izvršena u više servisa i baza.
-Celina 11 — Idempotentnost, outbox i trajno izvršavanje
-1. Ponovno izvršavanje operacije
-2. Dupli efekti ponovnog izvršavanja
-3. Idempotentnost
-4. Veza retry mehanizma i idempotentnosti
-5. Transakcioni outbox
-6. Objavljivanje događaja uz promenu u bazi
-7. Trajno izvršavanje tokova (durable execution)
-8. Kontrolne tačke (checkpointing)
-9. Nastavak toka posle pada
-Celina povezuje pouzdano ponavljanje operacija, objavljivanje događaja i nastavak dugotrajnih tokova nakon otkaza.
-VI deo — Oporavak i provera celog sistema
-Celina 12 — Usklađivanje, redosled oporavka i testiranje
+V deo — Oporavak i provera celog sistema
+Celina 10 — Usklađivanje, redosled oporavka i testiranje
 1. Tok u nekonzistentnom stanju
 2. Zaglavljeni tok
 3. Detekcija zaglavljenih tokova
@@ -140,7 +117,7 @@ Ukupna struktura prati klasičan didaktički napredak:
 11. pouzdano izvršavanje tokova;
 12. oporavak i testiranje sistema kao celine.
 
-Backup — raniji pojmovi celina 7, 8 i 9
+Backup — raniji pojmovi celina 7, 8, 9, 10, 11
 
 Celina 7 — Backup, PITR i gubitak podataka
 1. Backup
@@ -175,3 +152,27 @@ Celina 9 — Timeout, retry i circuit breaker
 8. Thundering herd
 9. Circuit breaker i sprečavanje lančanog otkaza
 Celina počinje pojedinačnim zahtevom, a završava ponašanjem velikog broja klijenata koji istovremeno pokušavaju da pristupe servisu u oporavku.
+
+V deo — Konzistentnost poslovnih tokova
+Celina 10 — Saga i kompenzacione transakcije
+1. Poslovni tok posle delimičnog otkaza
+2. Distribuirana transakcija
+3. Razlaganje distribuirane transakcije na lokalne korake
+4. Saga
+5. Kompenzaciona transakcija
+6. Vraćanje toka u konzistentno stanje
+7. Slučajevi u kojima kompenzacija nije moguća
+8. Orkestracija Saga toka
+9. Koreografija Saga toka
+Celina uvodi oporavak poslovne operacije koja je delimično izvršena u više servisa i baza.
+Celina 11 — Idempotentnost, outbox i trajno izvršavanje
+1. Ponovno izvršavanje operacije
+2. Dupli efekti ponovnog izvršavanja
+3. Idempotentnost
+4. Veza retry mehanizma i idempotentnosti
+5. Transakcioni outbox
+6. Objavljivanje događaja uz promenu u bazi
+7. Trajno izvršavanje tokova (durable execution)
+8. Kontrolne tačke (checkpointing)
+9. Nastavak toka posle pada
+Celina povezuje pouzdano ponavljanje operacija, objavljivanje događaja i nastavak dugotrajnih tokova nakon otkaza.
