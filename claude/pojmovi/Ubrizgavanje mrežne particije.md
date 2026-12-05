@@ -11,7 +11,7 @@ Ubrizgavanje mrežne particije jeste namerno i kontrolisano izazivanje [[Mrežna
 
 ## Primer
 
-U primarnom cloud kontekstu, mehanizam za kontrolisano izazivanje otkaza blokira sav saobraćaj između zone 1 i zona 2 i 3 na pet minuta. Pre testa je zapisano šta se očekuje: P prestaje da prihvata upise najkasnije 10 sekundi posle početka, R1 postaje primarni čvor pre isteka [[Ciljno vreme oporavka|RTO-a]], nijedan zapis nema različite izmene na dva čvora, a servis B prelazi u [[Režim rada tokom particije|režim rada tokom particije]]. Posle uklanjanja blokade očekuje se da se P priključi kao replika i da [[Broj tokova u nekonzistentnom stanju|broj tokova u nekonzistentnom stanju]] padne na nulu u roku od 10 minuta. Test pokaže da je P prihvatao upise 40 sekundi, jer je zakup bio pogrešno podešen.
+U primarnom cloud kontekstu, mehanizam za kontrolisano izazivanje otkaza blokira sav saobraćaj između zone dostupnosti 1 i zona 2 i 3 na pet minuta. Pre testa je zapisano šta se očekuje: P prestaje da prihvata upise najkasnije 10 sekundi posle početka, R1 postaje primarni čvor pre isteka [[Ciljno vreme oporavka|RTO-a]], nijedan zapis nema različite izmene na dva čvora, a servis B prelazi u [[Režim rada tokom particije|režim rada tokom particije]]. Posle uklanjanja blokade očekuje se da se P priključi kao replika i da [[Broj tokova u nekonzistentnom stanju|broj tokova u nekonzistentnom stanju]] padne na nulu u roku od 10 minuta. Test pokaže da je P prihvatao upise 40 sekundi, jer je zakup bio pogrešno podešen.
 
 ## Napomene
 
