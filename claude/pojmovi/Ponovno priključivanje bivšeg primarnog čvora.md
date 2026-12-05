@@ -21,4 +21,6 @@ Odbacivanje nije potrebno ako je primarni čvor potvrđivao izmene tek pošto ih
 
 Ovaj postupak se razlikuje od [[Failback na prvobitni primarni čvor|failback-a]]. Ponovnim priključivanjem bivši primarni čvor postaje replika. Failback mu kasnije, kao posebna odluka, vraća ulogu primarnog čvora, a to je moguće tek kada je čvor ponovo priključen i ažuran.
 
+U [[Multi-leader replikacija|multi-leader replikaciji]] ovaj postupak ne postoji, jer nijedan čvor ne gubi ulogu tokom particije. Izmene obe strane se zadržavaju, a [[Sukob upisa|sukobi upisa]] se razrešavaju pravilom ([[Rešavanje sukoba|rešavanje sukoba]]). Gubitak podataka i tada može da nastane, na primer kada pravilo „pobeđuje upis sa kasnijim vremenom“ (last write wins) tiho odbaci upis koji je već potvrđen.
+
 Ako se bivši primarni čvor priključi bez odbacivanja, njegove izmene i izmene novog primarnog čvora mešaju se na istom zapisu, pa podaci čvorova ostaju razdvojeni kao kod [[Split-brain|split-brain-a]].

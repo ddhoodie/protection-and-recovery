@@ -19,4 +19,6 @@ U primarnom cloud kontekstu, mrežna particija odvoji servis B, R1 i R2 od prima
 
 Prelazak u režim donosi svaka komponenta za sebe, na osnovu sopstvenih opažanja. Ne postoji trenutak u kojem ceo sistem zna da je nastala particija, pa neke komponente mogu biti u režimu, a druge ne. Komponenta takođe ne mora moći da razlikuje particiju od otkaza drugog dela sistema, kao što opisuje [[Razlikovanje pada procesa, usporenja i prekida mreže|razlikovanje pada procesa, usporenja i prekida mreže]], pa isti režim važi za oba slučaja.
 
+U primarnom kontekstu upise prima samo primarni čvor, pa odsečena strana mora da ih odbija. U [[Multi-leader replikacija|multi-leader replikaciji]] obe strane particije mogu da nastave da primaju upise. Tada se čita i upisuje na svojoj strani, a podaci su zastareli u odnosu na izmene druge strane dok se veza ne vrati. Cena se plaća posle particije, jer se [[Sukob upisa|sukobi upisa]] nastali tokom nje razrešavaju tek kada izmene stignu do druge strane ([[Rešavanje sukoba|rešavanje sukoba]]).
+
 Režim rada tokom particije je jedan oblik degradiranog rada sistema. Degradirani rad je širi i može nastati i bez particije, na primer kada otkaže servis od kojeg se zavisi.
