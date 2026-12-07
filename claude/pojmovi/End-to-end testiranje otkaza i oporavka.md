@@ -7,7 +7,7 @@ izvor: "Google Cloud Well-Architected Framework, Perform testing for recovery fr
 
 ## Definicija
 
-End-to-end testiranje otkaza i oporavka jeste unapred planiran i ponovljiv test u kojem se u celom sistemu izazove otkaz, a zatim se prema unapred određenim kriterijumima proveri da su sve komponente, podaci i [[Poslovni tok kroz više servisa i baza|poslovni tokovi]] ponovo u traženom stanju, uz merenje [[Ciljno vreme oporavka|ciljnog vremena oporavka]], [[Ciljna tačka oporavka|ciljne tačke oporavka]] i uspešnosti poslovnih tokova.
+End-to-end testiranje otkaza i oporavka jeste unapred planiran i ponovljiv test u kojem se u celom sistemu izazove otkaz, a zatim se prema unapred određenim kriterijumima proveri da su sve komponente, podaci i [[Poslovni tok kroz više servisa i baza|poslovni tokovi]] ponovo u traženom stanju, uz merenje [[Ukupno vreme oporavka sistema|ostvarenog trajanja oporavka]] i ostvarenog gubitka podataka, koji se porede sa [[Ciljno vreme oporavka|ciljnim vremenom oporavka]] i [[Ciljna tačka oporavka|ciljnom tačkom oporavka]], i uspešnosti poslovnih tokova.
 
 ## Primer
 
@@ -17,7 +17,7 @@ U primarnom cloud kontekstu, jednom u kvartalu izvodi se test koji istovremeno i
 
 End-to-end test nije isto što i [[Ubrizgavanje otkaza|ubrizgavanje otkaza]]. Ubrizgavanje je jedan korak kojim se izaziva otkaz. Test obuhvata pripremu, očekivanja, merenje, proveru i analizu rezultata.
 
-Test nije isto ni što i [[Provera da je ceo sistem stvarno oporavljen|provera da je ceo sistem stvarno oporavljen]]. Ta provera je završni deo testa, ali se izvodi i posle stvarnog otkaza. Test je planirani eksperiment koji se ponavlja i koji pored provere meri i trajanje oporavka.
+Test nije isto ni što i [[Provera da je ceo sistem stvarno oporavljen|provera da je ceo sistem stvarno oporavljen]]. Ta provera je završni deo testa, ali se izvodi i posle stvarnog otkaza. Test je planirani eksperiment koji se ponavlja i koji pored provere meri ostvareno trajanje oporavka i ostvareni gubitak podataka, pa te vrednosti poredi sa [[Ciljno vreme oporavka|RTO-om]] i [[Ciljna tačka oporavka|RPO-om]].
 
 Test mora da obuhvati poslovni tok, a ne samo komponente. Uspešan failover i uspešne [[Provera zdravlja servisne instance|provere zdravlja]] ne dokazuju da korisnik može da završi posao. Zato se kao kriterijumi koriste i [[Broj tokova u nekonzistentnom stanju|broj tokova u nekonzistentnom stanju]], [[Broj tokova u zaglavljenom stanju|broj tokova u zaglavljenom stanju]] i [[Procenat uspešnih zahteva tokom otkaza|procenat uspešnih zahteva tokom otkaza]].
 

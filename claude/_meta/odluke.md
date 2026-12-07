@@ -84,6 +84,10 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - 2026-12-04: „Usklađivanje nekonzistentnih stanja“ koristi se u značenju poslovnog toka (state reconciliation), a ne u značenju dovođenja stvarnog stanja infrastrukture u željeno stanje. Engleski izraz ostaje alias, a razgraničenje je u napomenama.
 - 2026-12-04: „End-to-end testiranje otkaza i oporavka“ obuhvata ubrizgavanje otkaza, oporavak, proveru i merenje. „Ubrizgavanje otkaza“ je sredstvo, a „Provera da je ceo sistem stvarno oporavljen“ je provera koja se izvodi i posle stvarnog otkaza, ne samo u testu.
 - 2026-12-04: „Provera da je ceo sistem stvarno oporavljen“ nije sinonim za „Ukupno vreme oporavka sistema“; prva je postupak provere kriterijuma, a druga izmereno trajanje.
+- 2026-12-07: „Zaglavljeni tok“ označava stanje izvršenja koje ne napreduje ni ka ostvarenju ni ka konačnom napuštanju poslovnog cilja. Granica bez napretka je kriterijum kojim se to stanje utvrđuje, a ne sama definicija, pa detekcija može pogrešno označiti sporo izvršenje kao zaglavljeno.
+- 2026-12-07: U ovoj celini kriterijum usklađenosti i kriterijum zaglavljenosti zapisuju se samo u beleškama o stanju, „Tok u nekonzistentnom stanju“ i „Zaglavljeni tok“. Beleške o merama u celini 3 treba da broje jedinstvena izvršenja u tom stanju u datom obimu i trenutku i upućuju na belešku o stanju, umesto da ponavljaju kriterijum. Njihova izmena se dogovara sa autorom celine 3.
+- 2026-12-07: U „End-to-end testiranju otkaza i oporavka“ mere se ostvareno trajanje oporavka i ostvareni gubitak podataka, pa se te vrednosti porede sa ciljnim vremenom oporavka (RTO) i ciljnom tačkom oporavka (RPO). RTO i RPO ostaju ciljne granice, a ne izmerene vrednosti.
+- 2026-12-07: U grafu zavisnosti `A → B` znači da A zavisi od B. Redosled izveden iz grafa određuje prelazak u pun rad za jake zavisnosti, dok kod slabe zavisnosti servis može ranije da počne sa radom, uz degradiranu funkciju.
 
 ## Otvorena pitanja
 
