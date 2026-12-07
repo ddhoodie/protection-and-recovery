@@ -33,7 +33,7 @@ Compaction je trajao oko 4 sata, a ceo postupak sa testiranjem oko 5 sati. Ukupn
 | Pojam | Šta se vidi | Granica |
 |---|---|---|
 | [[Šard]] | Podaci su bili podeljeni na dva šarda. | Šard nije bio hardverski otkazao. |
-| [[Ključ šardovanja]] | Ključ je bio ID korisnika. | Izbor ključa je uticao na neravnomernu raspodelu. |
+| [[Ključ šardovanja]] | Ključ je bio ID korisnika. | Izbor ključa je mogao doprineti, ali uzrok nije potvrđen. |
 | [[Raspodela podataka po šardovima]] | Chunkovi (delovi opsega) su bili raspoređeni po opsegu ID-ja korisnika. | Raspodela nije bila ravnomerna u praksi. |
 | [[Mapa šardova]] | 200 chunkova (delova opsega) je određivalo gde idu podaci. | Promena mape nije bila dovoljna da reši kapacitet. |
 | [[Nesrazmerno opterećen šard]] | Jedan šard je dobijao znatno više check-inova. | Nije bio samo pitanje broja zahteva, nego i količine podataka. |
@@ -54,11 +54,12 @@ Compaction je trajao oko 4 sata, a ceo postupak sa testiranjem oko 5 sati. Ukupn
 | Treći šard i 5% podataka | Fragmentacija je ostavila istu količinu alociranih stranica. | Nije pomoglo. |
 | Online migracija | MongoDB tada nije podržavao online compaction. | Nije bilo moguće. |
 | Offline re-index i compaction | Compaction oko 4 sata, ceo postupak oko 5 sati. | Izabrano. |
-| Heš raspodela po ID-ju korisnika | InfoQ pretpostavlja da bi bila ravnomernija. | Nije primenjeno i nije testirano; hipoteza o uzroku neravnomerne raspodele, ne nalaz incidenta. |
+| Heš raspodela po ID-ju korisnika | InfoQ pretpostavlja da bi bila ravnomernija. | Nije primenjeno i nije testirano. |
 
 ## Gde teorija nije bila dovoljna
 
 - Šardovanje i replikacija nisu bili dovoljni. Podaci su bili podeljeni, ali neravnomerno.
+- Neravnomerna raspodela je posmatrana, ali njen uzrok nije potvrđen. InfoQ nudi hipotezu da su aktivniji korisnici i izbor ključa doveli do toga da jedan šard dobije više podataka.
 - [[Nesrazmerno opterećen šard]] nije rešen dodavanjem još jednog šarda ako se podaci ne premeštaju efikasno.
 - Failover na repliku ne pomaže kada je problem količina podataka, a ne otkaz čvora. To je analiza.
 - Fragmentacija je značila da uklanjanje 5% dokumenata ne oslobađa stranice. Check-in od oko 300 bajtova staje na stranicu od 4 KB, pa uklanjanje samo pravi praznine.
