@@ -24,10 +24,9 @@ GitLab.com je 31. januara 2017. izgubio primarnu bazu i bio nedostupan oko 18 sa
 | 17:20 | Inženjer pravi LVM snapshot produkcijske baze za staging. |
 | 19:00 | Spam i brisanje korisnika podižu opterećenje baze. |
 | 23:00 | Replikacija zaostaje. WAL segmenti potrebni replici već su uklonjeni sa primarnog. |
-| 23:10 | Replika se ručno resinhronizuje. `pg_basebackup` visi. |
-| 23:20 | Menjaju se `max_wal_senders` i `max_connections`. Replikacija i dalje ne kreće. |
-| 23:27 | Inženjer briše data directory na pogrešnom serveru, na primarnom. Oko 300 GB postaje 4,5 GB. |
-| 23:30 | GitLab.com je ugašen. |
+| 23:00–23:30 | Ručna resinhronizacija: `pg_basebackup` visi; menjaju se `max_wal_senders` i `max_connections`; replikacija i dalje ne kreće. |
+| 23:27 | Inženjer prekida brisanje data directory-ja na primarnom; oko 300 GB je već izgubljeno. |
+| ~23:30 | GitLab.com je ugašen posle brisanja. |
 | 18:00 sledećeg dana | Vraćanje iz rezervne kopije je potvrđeno. Kopiranje je trajalo oko 18 sati. |
 
 Ključne brojke: 300 GB svedeno na 4,5 GB, 18 sati do servisa, 6 sati izgubljenih podataka, oko 5.000 projekata, 5.000 komentara i 700 korisnika. Sve sekvence su povećane za 100.000 da se ne bi ponovili ID-jevi.
@@ -43,13 +42,11 @@ Ključne brojke: 300 GB svedeno na 4,5 GB, 18 sati do servisa, 6 sati izgubljeni
 | [[Konzistentnost podataka]] | WAL segmenti su uklonjeni pre nego što ih je replika primila. | Ne pokazuje sve nivoe konzistentnosti, samo zaostajanje i gubitak. |
 | [[Failover]] | Failover nije bio moguć jer je replika ostala bez podataka u pokušaju resinhronizacije. | Nije pokušan failover koji je pao. Failover nije ni bio izvodljiv. |
 | [[Ciljno vreme oporavka]] i [[Ciljna tačka oporavka]] | Ostvareno je 18 sati do servisa i 6 sati gubitka. | Ciljevi nisu navedeni u izvorima, pa se ne može reći da su promašeni. |
-| [[Vreme do ponovne dostupnosti servisa]] | Servis se vratio oko 18:00 sledećeg dana. | Ne pokazuje da su svi tokovi bili ispravni. |
-| [[Ukupno vreme oporavka sistema]] | Oporavak je uključivao vraćanje iz rezervne kopije, webhookove, sekvence i proveru. | Deo tokova je trajno izgubio korake. |
+| [[Vreme do ponovne dostupnosti servisa]] | Servis se vratio oko 18:00 sledećeg dana. | Ne pokazuje da su svi podaci bili ispravni. |
+| [[Ukupno vreme oporavka sistema]] | Oporavak je uključivao vraćanje iz rezervne kopije, webhookove, sekvence i proveru. | Deo podataka je trajno izgubljen. |
 | [[Opservabilnost]] | Alarmi za rezervne kopije su slani mejlom, ali ih je DMARC (mehanizam za autentikaciju e-pošte) odbio. | Nije bio problem samo alat, nego i vlasništvo i provera. |
-| [[Tok u nekonzistentnom stanju]] | Neki projekti vraćeni su samo u osnovnom obliku, bez issues i merge requestova. | Izvor ne meri tokove; opisuje gubitak podataka. |
-| [[Broj tokova u nekonzistentnom stanju]] | Izvor ne daje broj tokova. | Mera nije izračunata. |
 | [[Redosled oporavka zavisnih komponenti]] | Baza, pa webhookovi, pa sekvence, pa provera. | Redosled je praktičan; nije izveden iz formalnog grafa. |
-| [[Provera da je ceo sistem stvarno oporavljen]] | U 18:00 potvrđeno je da baza, webhookovi i servis rade. | Nisu provereni svi tokovi; neki su trajno izgubili korake. |
+| [[Provera da je ceo sistem stvarno oporavljen]] | U 18:00 potvrđeno je da baza, webhookovi i servis rade. | Nije proveren integritet svih podataka; deo podataka je trajno izgubljen. |
 
 ## Odluke i alternative
 
@@ -78,7 +75,8 @@ Ključne brojke: 300 GB svedeno na 4,5 GB, 18 sati do servisa, 6 sati izgubljeni
 - Nema automatskog failover-a.
 - Nije kapacitetni incident.
 - RTO i RPO nisu navedeni u izvorima.
-- Nije urađeno potpuno [[Usklađivanje nekonzistentnih stanja]]; urađen je restore podataka, a deo tokova je trajno izgubio korake.
+- Nije urađeno potpuno [[Usklađivanje nekonzistentnih stanja]]; urađen je restore podataka, a deo podataka je trajno izgubljen.
+- Nema podataka o tokovima, pa nema [[Tok u nekonzistentnom stanju|tokova u nekonzistentnom stanju]] ni [[Broj tokova u nekonzistentnom stanju|broja takvih tokova]].
 - Nema [[Zaglavljeni tok|zaglavljenih tokova]] ni [[Detekcija zaglavljenih tokova|detekcije zaglavljenih tokova]].
 - Nema [[Ubrizgavanje otkaza|ubrizgavanja otkaza]] ni [[End-to-end testiranje otkaza i oporavka|end-to-end testa]]; restore nije bio testiran.
 - Redosled nije izveden iz eksplicitnog grafa ([[Određivanje redosleda oporavka prema grafu zavisnosti]]).

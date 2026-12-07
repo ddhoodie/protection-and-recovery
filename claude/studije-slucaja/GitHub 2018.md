@@ -10,7 +10,7 @@ GitHub je 21. oktobra 2018. imao prekid veze od 43 sekunde, a degradaciju usluge
 
 ## Sistem i topologija
 
-- Više MySQL klastera, svaki sa [[Primarni čvor i replike|primarnim čvorom i replikama]]. Različiti delovi podataka raspoređeni su po klasterima po funkciji, što je oblik [[Šardovanje|šardovanja]].
+- Više MySQL klastera, svaki sa [[Primarni čvor i replike|primarnim čvorom i replikama]]. Različiti delovi podataka raspoređeni su po klasterima po funkciji, ali to nije [[Šardovanje|šardovanje]], jer klasteri čuvaju različite vrste podataka.
 - Aplikacije upisuju na primarni čvor klastera, a čitaju sa replika preko [[Replikacija podataka sa primarnog čvora na replike|replikacije]].
 - GitHubova nadzorna komponenta Orchestrator upravlja topologijom i automatskim failover-om, a zasnovana je na Raft algoritmu (algoritam konsenzusa za izbor lidera i usklađivanje odluka).
 - Postoje istočni i zapadni data centar, sa aplikacijama u oba.
@@ -39,7 +39,7 @@ Tokom obrade zaostatka oko 200.000 webhookova je odbačeno jer im je istekao int
 
 | Pojam | Šta se vidi | Granica |
 |---|---|---|
-| [[Delimična mrežna particija]] | Prekinuta je veza između čvorišta i primarnog data centra, dok je ostatak mreže radio. | Particija nije bila potpuna. Nisu sve komponente bile odsečene. |
+| [[Mrežna particija]] | Prekinuta je veza između istočnog čvorišta i primarnog data centra; istočni data centar je odsečen od ostatka. | Particija nije bila delimična: izvor ne opisuje komponentu koja istovremeno komunicira sa obe strane. |
 | [[Kvorum]] | Orchestrator je izgubio kvorum na istoku, a zapad je nastavio da menja topologiju. | Kvorum sam ne zaustavlja stari primarni čvor. |
 | [[Otkrivanje otkaza primarnog čvora]] | Orchestrator je zaključio da primarni nije dostupan, ali nije mogao da razlikuje pad od prekida veze. | Izvor ne opisuje koje je dodatne signale proverio. Postupak detekcije nije potpuno prikazan. |
 | [[Failover]] | Zapad je preuzeo upise. | Failover je završen, ali nije bio uspešan. |
@@ -49,9 +49,7 @@ Tokom obrade zaostatka oko 200.000 webhookova je odbačeno jer im je istekao int
 | [[Split-brain]] | Došlo je do razilaženja podataka jer su oba čvora nezavisno prihvatala upise. | Nije isto što i dva primarna čvora. Split-brain je posledica na podacima. |
 | [[Fencing]] | Nije bilo fencing-a koji bi zaustavio istok. | U izvoru nije opisano da je fencing uopšte izveden. Nedostatak je zaključak. |
 | [[Zakup uloge primarnog čvora]] | Zakup bi zaustavio stari primarni kada istekne. | GitHub ga nije koristio. To je analiza moguće zaštite. |
-| [[Kompromis konzistentnosti i dostupnosti tokom mrežne particije]] | GitHub je izabrao integritet podataka ispred dostupnosti. | Izbor nije dokaz da je bio jedini moguć. Druge opcije su odbačene zbog gubitka ili latencije. |
-| [[Režim rada tokom particije]] | Webhookovi i Pages buildovi su namerno pauzirani. | Izvor to ne naziva formalnim režimom, ali ponašanje odgovara pojmu. |
-| [[Oporavak posle mrežne particije]] | Oporavak je trajao i posle vraćanja veze. | Ceo postupak iz definicije nije opisan, posebno neizvestan ishod zahteva. |
+| [[Oporavak posle mrežne particije]] | Posle vraćanja veze pauzirani su webhookovi i Pages buildovi, izabran je integritet ispred dostupnosti i upisi su ručno usklađeni. | Odluke su donete tokom oporavka, ne dok je particija trajala; ceo postupak iz definicije nije opisan. |
 | [[Ponovno priključivanje bivšeg primarnog čvora]] | Binlogovi (MySQL dnevnici izmena) su sačuvani, a upisi ručno usklađeni. | Izvor ne opisuje svaki korak priključivanja. |
 | [[Vreme do ponovne dostupnosti servisa]] | U 11:12 primarni čvorovi su ponovo primali upise. | Čitanja su još bila zastarela. Kriterijum zavisi od toga šta se meri. |
 | [[Ukupno vreme oporavka sistema]] | U 23:03 zaostatak je obrađen i integritet potvrđen. | Nije bilo unapred zadatih kriterijuma. Merenje je retrospektivno. |
@@ -86,6 +84,7 @@ Multi-leader nije pomenut u GitHubovom postmortemu. Analiza: multi-leader bi zah
 - Nema distribuiranih tragova koji bi pokazali gde je vreme potrošeno.
 - RTO i RPO nisu navedeni u izvoru.
 - Nije otkaz šarda u smislu gubitka podataka ili hardverskog otkaza.
+- [[Režim rada tokom particije]] i [[Kompromis konzistentnosti i dostupnosti tokom mrežne particije]] nisu prikazani: odluke o pauziranju webhookova i integritetu donete su posle vraćanja veze, tokom oporavka.
 - Zaostatak webhookova nije poslovni tok, pa ne pokazuje [[Tok u nekonzistentnom stanju]], [[Zaglavljeni tok]] ni [[Detekcija zaglavljenih tokova]].
 - Ručno usklađivanje upisa je na nivou podataka, ne [[Usklađivanje nekonzistentnih stanja]] poslovnog toka.
 - Redosled prati zavisnosti, ali nije izveden iz eksplicitnog grafa ([[Određivanje redosleda oporavka prema grafu zavisnosti]]).
