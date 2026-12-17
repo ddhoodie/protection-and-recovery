@@ -7,7 +7,7 @@ izvor: "AWS Step Functions Developer Guide, Troubleshooting issues in Step Funct
 
 ## Definicija
 
-Detekcija zaglavljenih tokova jeste postupak kojim se na osnovu zapisa o napretku izvršenja [[Poslovni tok kroz više servisa i baza|poslovnog toka kroz više servisa i baza]] i unapred određenih granica bez napretka donosi odluka da je neko izvršenje [[Zaglavljeni tok|zaglavljeno]], pri čemu ta odluka može biti pogrešna.
+Detekcija zaglavljenih tokova jeste postupak kojim se na osnovu zapisa o napretku izvršenja [[Poslovni tok kroz više servisa i baza|poslovnog toka kroz više servisa i baza]] i unapred određenih granica bez napretka donosi odluka da je neko izvršenje zaglavljeno, pri čemu ta odluka može biti pogrešna.
 
 ## Primer
 
@@ -21,4 +21,4 @@ Odluka se donosi na osnovu zapisa koji i sam može biti nepouzdan. Zapis o napre
 
 Granica bez napretka mora biti određena pre posmatranja. Ako se granica bira prema tome šta je pronađeno, detekcija gubi smisao.
 
-[[Broj tokova u zaglavljenom stanju|Broj tokova u zaglavljenom stanju]] jeste mera koja broji izvršenja u ovom stanju. Detekcija je odluka o pojedinačnom izvršenju, a mera se dobija brojanjem takvih odluka u datom obimu i trenutku.
+[[Broj tokova u zaglavljenom stanju|Broj tokova u zaglavljenom stanju]] jeste mera koja broji izvršenja koja su zaglavljena. Detekcija je odluka o pojedinačnom izvršenju, a mera se dobija brojanjem takvih odluka u datom obimu i trenutku.

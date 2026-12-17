@@ -19,7 +19,7 @@ Redosled opisuje prelazak u stanje u kojem komponenta pruža svoju funkciju, a n
 
 Redosled nije jedinstven. Komponente bez puta zavisnosti mogu da se oporavljaju paralelno, a isti graf može imati više ispravnih rasporeda. Zato se redosled opisuje grupama koje se izvršavaju po redu, dok se unutar grupe radi paralelno.
 
-Ako je [[Zavisnost servisa|zavisnost]] slaba, servis može da počne sa radom i pre nego što zavisnost bude potpuno spremna, uz degradiranu funkciju. Ako je zavisnost jaka, prelazak u rad mora da čeka. Ista komponenta može imati i jake i slabe zavisnosti, pa redosled treba da bude vezan za konkretnu funkciju, a ne samo za servis.
+Ako je [[Jaka i slaba zavisnost servisa|zavisnost]] slaba, servis može da počne sa radom i pre nego što zavisnost bude potpuno spremna, uz degradiranu funkciju. Ako je zavisnost jaka, prelazak u rad mora da čeka. Ista komponenta može imati i jake i slabe zavisnosti, pa redosled treba da bude vezan za konkretnu funkciju, a ne samo za servis.
 
 Redosled se može propisati unapred napisanim postupkom, odrediti ručno ili izvesti iz grafa. Postupak izvođenja iz grafa opisan je u belešci [[Određivanje redosleda oporavka prema grafu zavisnosti|određivanje redosleda oporavka prema grafu zavisnosti]].
 
