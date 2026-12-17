@@ -89,6 +89,10 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - 2026-12-07: U ovoj celini kriterijum usklađenosti i kriterijum zaglavljenosti zapisuju se samo u beleškama o stanju, „Tok u nekonzistentnom stanju“ i „Zaglavljeni tok“. Beleške o merama u celini 3 treba da broje jedinstvena izvršenja u tom stanju u datom obimu i trenutku i upućuju na belešku o stanju, umesto da ponavljaju kriterijum. Njihova izmena se dogovara sa autorom celine 3.
 - 2026-12-07: U „End-to-end testiranju otkaza i oporavka“ mere se ostvareno trajanje oporavka i ostvareni gubitak podataka, pa se te vrednosti porede sa ciljnim vremenom oporavka (RTO) i ciljnom tačkom oporavka (RPO). RTO i RPO ostaju ciljne granice, a ne izmerene vrednosti.
 - 2026-12-07: U grafu zavisnosti `A → B` znači da A zavisi od B. Redosled izveden iz grafa određuje prelazak u pun rad za jake zavisnosti, dok kod slabe zavisnosti servis može ranije da počne sa radom, uz degradiranu funkciju.
+- 2026-12-16: Beleške „Tok u nekonzistentnom stanju“ i „Zaglavljeni tok“ uklonjene su iz baze. Za ta stanja Celina 10 upućuje na mere „Broj tokova u nekonzistentnom stanju“ i „Broj tokova u zaglavljenom stanju“ iz Celine 3. Time je zamenjena odluka od 2026-12-04 o razgraničenju stanja i mere; kriterijumi ostaju zapisani u tim merama.
+- 2026-12-16: „Spoljni efekat“ je zaseban pojam Celine 10: promena koju izvršenje toka izazove u drugom sistemu ili spoljnom svetu, a koja ostaje vidljiva i posle poništavanja lokalnih zapisa. Usklađivanje ga linkuje, a nepovratni spoljni efekti traže poslovno pravilo ili ljudsku odluku.
+- 2026-12-16: „Jaka i slaba zavisnost servisa“ je zaseban pojam Celine 10. Jaka zavisnost sprečava funkciju kada zavisni servis otkaže, a slaba dozvoljava degradiran rad. Jačina se vezuje za konkretnu funkciju, ne za servis u celini.
+- 2026-12-16: End-to-end testiranje obuhvata i fencing kriterijum: pre prvog upisa na novi primarni čvor potvrđuje se da stari više ne može da menja podatke; test ne sme da proglasi uspeh ako dva čvora primaju upise.
 
 ## Otvorena pitanja
 

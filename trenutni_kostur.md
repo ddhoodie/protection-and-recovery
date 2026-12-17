@@ -92,16 +92,16 @@ Celina 9 — Šardovanje - Aleksa Vukomanović
 Celina pokazuje kako se podaci dele i usmeravaju, a zatim kako podela utiče na otkaz i oporavak baze.
 V deo — Oporavak i provera celog sistema
 Celina 10 — Usklađivanje, redosled oporavka i testiranje
-1. Tok u nekonzistentnom stanju
-2. Zaglavljeni tok
-3. Detekcija zaglavljenih tokova
-4. Usklađivanje nekonzistentnih stanja (state reconciliation)
+1. Detekcija zaglavljenih tokova
+2. Usklađivanje nekonzistentnih stanja (state reconciliation)
+3. Spoljni efekat
+4. Jaka i slaba zavisnost servisa
 5. Redosled oporavka zavisnih komponenti
 6. Određivanje redosleda oporavka prema grafu zavisnosti
 7. Provera da je ceo sistem stvarno oporavljen
 8. Ubrizgavanje otkaza (fault injection)
 9. End-to-end testiranje otkaza i oporavka
-Završna celina povezuje sve prethodne slojeve. Oporavak se ne završava pokretanjem komponenti, već potvrdom da su zavisnosti, podaci i poslovni tokovi ponovo konzistentni.
+Završna celina povezuje sve prethodne slojeve. Polazi od detekcije zaglavljenih tokova, a za stanja nekonzistentnog i zaglavljenog toka upućuje na mere iz Celine 3. Oporavak se ne završava pokretanjem komponenti, već potvrdom da su zavisnosti, podaci i poslovni tokovi ponovo konzistentni.
 Konačni sled udžbenika
 Ukupna struktura prati klasičan didaktički napredak:
 1. struktura distribuiranog sistema;
